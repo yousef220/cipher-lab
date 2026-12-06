@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Lab | Compare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrap">
+
+        <header class="site-header">
+            <a class="brand" href="index.html">
+                <img src="logo.svg" alt="Cipher Lab logo" width="46" height="46">
+                <span class="brand-name">Cipher Lab</span>
+            </a>
+
+            <nav class="menu">
+                <a class="menu-link" href="index.html">Lab</a>
+                <a class="menu-link menu-link-active" href="compare.html">Compare</a>
+                <a class="menu-link" href="index.html#how">How it works</a>
+            </nav>
+        </header>
+
+        <section class="page-head">
+            <p class="tag">Side by side</p>
+            <h1 class="hero-title">Three methods, one table</h1>
+            <p class="hero-text">
+                Caesar, Atbash and Base64 look similar from far away: you give the page
+                text, it gives you something unreadable back. Up close they are not the
+                same kind of tool at all. This page puts them next to each other, then
+                lets you run all three on the same sentence.
+            </p>
+            <a class="btn" href="index.html#lab">Back to the lab</a>
+        </section>
+
+        <!-- The comparison table -->
+        <section class="section">
+            <h2 class="section-title">1. What separates them</h2>
+
+            <table class="info-table">
+                <tr>
+                    <th>&nbsp;</th>
+                    <th>Caesar</th>
+                    <th>Atbash</th>
+                    <th>Base64</th>
+                </tr>
+                <tr>
+                    <td>What it changes</td>
+                    <td>Letters move along the alphabet by a number you choose.</td>
+                    <td>Letters swap with the letter the same distance from the other end.</td>
+                    <td>The bytes are rewritten with 64 safe characters.</td>
+                </tr>
+                <tr>
+                    <td>Key</td>
+                    <td>A shift from 1 to 25.</td>
+                    <td>None. The rule is fixed.</td>
+                    <td>None. The table is public.</td>
+                </tr>
+                <tr>
+                    <td>Undoing it</td>
+                    <td>Shift back the same number.</td>
+                    <td>Apply the same rule again.</td>
+                    <td>Read every 4 characters as 3 bytes.</td>
+                </tr>
+                <tr>
+                    <td>Length of the result</td>
+                    <td>Same as the message.</td>
+                    <td>Same as the message.</td>
+                    <td>About a third longer.</td>
+                </tr>
+                <tr>
+                    <td>Can a stranger read it?</td>
+                    <td>Yes, in minutes: 25 shifts is a short list to try.</td>
+                    <td>Yes, instantly, if they know the alphabet.</td>
+                    <td>Yes, instantly, with any decoder.</td>
+                </tr>
+                <tr>
+                    <td>What it is really for</td>
+                    <td>Learning how a key works.</td>
+                    <td>Puzzles and word games.</td>
+                    <td>Carrying files and images through text-only systems.</td>
+                </tr>
+            </table>
+
+            <p class="note">
+                One line matters more than the rest: two of these are ciphers and one is
+                an encoding. A cipher is meant to keep something from being read. An
+                encoding is only a change of clothes.
+            </p>
+        </section>
+
+        <!-- Run all three on one sentence -->
+        <section class="panel">
+            <h2 class="panel-title">2. The same message in all three</h2>
+            <p class="panel-text">
+                Write a sentence and press the button. Caesar uses a shift of 3 here so
+                there is one thing fewer to think about; the lab page lets you change it.
+            </p>
+
+            <form id="compareForm">
+                <label for="compareInput" class="label">Your sentence</label><br>
+                <input type="text" id="compareInput" name="compareInput" placeholder="Type one sentence" class="input">
+                <button type="submit" class="btn">Run all three</button>
+                <button type="button" class="btn btn-ghost" id="compareClear">Clear</button>
+            </form>
+
+            <div class="compare-box">
+                <p class="compare-name">Caesar, shift 3</p>
+                <p class="compare-value" id="compareCaesar">-</p>
+                <span class="verdict verdict-weak">Easy to break</span>
+            </div>
+
+            <div class="compare-box">
+                <p class="compare-name">Atbash</p>
+                <p class="compare-value" id="compareAtbash">-</p>
+                <span class="verdict verdict-weak">No key at all</span>
+            </div>
+
+            <div class="compare-box">
+                <p class="compare-name">Base64</p>
+                <p class="compare-value" id="compareBase64">-</p>
+                <span class="verdict verdict-encoding">Encoding</span>
+            </div>
+
+            <p class="note" id="compareNote"></p>
+        </section>
+
+        <!-- When to reach for which -->
+        <section class="section">
+            <h2 class="section-title">3. Which one to reach for</h2>
+
+            <ul class="feature-list">
+                <li><strong>You want to explain a key.</strong> Caesar is the clearest example there is: one number, one circle, one rule. Change the number and the same message becomes something else.</li>
+                <li><strong>You want a puzzle.</strong> Atbash needs no key, so it fits a word game or a riddle where the fun is in the pattern, not in the secret.</li>
+                <li><strong>You want to send bytes through text.</strong> Base64 is the right tool. Email attachments and data inside web pages use it every day.</li>
+                <li><strong>You want to keep a real secret.</strong> None of the three. Use a modern cipher with a long key, and let a library handle it.</li>
+            </ul>
+
+            <h3 class="sub-title">A quick way to remember</h3>
+            <ol class="feature-list">
+                <li>Caesar moves the letters.</li>
+                <li>Atbash flips them.</li>
+                <li>Base64 repacks them.</li>
+            </ol>
+
+            <p class="panel-text">
+                Try the first two on a word you know and see how quickly you can guess it
+                back. That speed is the whole lesson: a method everyone can undo is not a
+                lock, it is a puzzle.
+            </p>
+        </section>
+
+        <hr class="line">
+
+        <footer class="site-footer">
+            <p class="footer-text">
+                Cipher Lab &middot; plain HTML, CSS and JavaScript, no server
+            </p>
+            <p class="footer-text">
+                Yousef Mohamed Elsayed &middot; Shahd Elshahat Gamal
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

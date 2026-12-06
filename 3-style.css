@@ -1,0 +1,592 @@
+/* =============================================================
+   Cipher Lab - style.css
+   1. Global      2. Header     3. Hero       4. Cards
+   5. Table       6. Lists      7. Panels     8. Form controls
+   9. Steps       10. Compare   11. Footer    12. Small screens
+   ============================================================= */
+
+/* ---------- 1. Global ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #070b14;
+    color: #d6e4f0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+mark {
+    background-color: #22e0ff;
+    color: #04121a;
+    padding: 0 6px;
+    border-radius: 4px;
+}
+
+a {
+    color: #22e0ff;
+}
+
+a:hover {
+    color: #9dff5a;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 18px 40px 18px;
+}
+
+.is-hidden {
+    display: none;
+}
+
+/* ---------- 2. Header ---------- */
+
+.site-header {
+    width: 100%;
+    padding: 18px 0;
+    border-bottom: 1px solid #1d3a55;
+}
+
+.brand {
+    display: inline-block;
+    width: 47%;
+    vertical-align: middle;
+    text-decoration: none;
+}
+
+.brand img {
+    vertical-align: middle;
+    border-radius: 10px;
+}
+
+.brand-name {
+    color: #22e0ff;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.menu {
+    display: inline-block;
+    width: 52%;
+    text-align: right;
+    vertical-align: middle;
+}
+
+.menu-link {
+    color: #9fb4c9;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+.menu-link-active {
+    color: #ff2d95;
+    border-bottom: 2px solid #ff2d95;
+    padding-bottom: 3px;
+}
+
+/* ---------- 3. Hero ---------- */
+
+.hero {
+    padding: 54px 0 26px 0;
+}
+
+.tag {
+    color: #9dff5a;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-size: 40px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.hero-text {
+    max-width: 660px;
+    color: #a9bccd;
+    margin-bottom: 24px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #22e0ff;
+    color: #04121a;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 11px 22px;
+    border: 1px solid #22e0ff;
+    border-radius: 10px;
+    margin: 0 8px 10px 0;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #9dff5a;
+    border-color: #9dff5a;
+    color: #04121a;
+}
+
+.btn:focus {
+    outline: 2px solid #ff2d95;
+    outline-offset: 3px;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: #22e0ff;
+}
+
+.btn-ghost:hover {
+    background-color: transparent;
+    color: #9dff5a;
+}
+
+/* ---------- 4. Cards ---------- */
+
+.section {
+    padding: 34px 0 8px 0;
+}
+
+.section-title {
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.sub-title {
+    color: #9dff5a;
+    font-size: 18px;
+    margin: 26px 0 10px 0;
+}
+
+.cards {
+    width: 100%;
+}
+
+.card {
+    display: inline-block;
+    width: 30.5%;
+    vertical-align: top;
+    background-color: #0d1526;
+    border: 1px solid #1d3a55;
+    border-top: 3px solid #22e0ff;
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin: 0 2% 18px 0;
+}
+
+.card-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.card-text {
+    color: #a9bccd;
+    font-size: 15px;
+}
+
+.card-tag {
+    color: #ff2d95;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 12px;
+}
+
+/* ---------- 5. Table ---------- */
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #0b1220;
+    border: 1px solid #1d3a55;
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+
+.info-table th {
+    background-color: #122033;
+    color: #22e0ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #1d3a55;
+}
+
+.info-table td {
+    color: #c3d3e2;
+    font-size: 15px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #14263a;
+    vertical-align: top;
+}
+
+.info-table tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ---------- 6. Lists ---------- */
+
+.feature-list {
+    margin: 0 0 10px 24px;
+    color: #b9cadb;
+}
+
+.feature-list li {
+    margin-bottom: 8px;
+}
+
+/* ---------- 7. Panels ---------- */
+
+.page-head {
+    padding: 44px 0 4px 0;
+}
+
+.panel {
+    background-color: #0d1526;
+    border: 1px solid #1d3a55;
+    border-left: 3px solid #ff2d95;
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin: 22px 0;
+}
+
+.panel-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.panel-text {
+    color: #a9bccd;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.field-group {
+    border: 1px solid #1d3a55;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.legend {
+    color: #9dff5a;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0 6px;
+}
+
+.label {
+    display: inline-block;
+    color: #9fb4c9;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 10px 0 6px 0;
+}
+
+.note {
+    color: #7f93a8;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* ---------- 8. Form controls ---------- */
+
+.input {
+    width: 100%;
+    max-width: 460px;
+    background-color: #070f1c;
+    color: #d6e4f0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 15px;
+    padding: 10px 12px;
+    border: 1px solid #24405c;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+.input:focus {
+    outline: 2px solid #22e0ff;
+    outline-offset: 2px;
+}
+
+.input-small {
+    max-width: 90px;
+}
+
+.slider {
+    width: 100%;
+    max-width: 380px;
+}
+
+.slider:focus {
+    outline: 2px solid #ff2d95;
+    outline-offset: 4px;
+}
+
+.radio-row {
+    display: inline-block;
+    width: 30%;
+    vertical-align: top;
+    color: #c3d3e2;
+    font-size: 15px;
+    margin: 4px 2% 4px 0;
+}
+
+.radio-row input {
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.output {
+    background-color: #071019;
+    color: #9dff5a;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 16px;
+    letter-spacing: 1px;
+    word-spacing: 2px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: 1px dashed #22e0ff;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 14px;
+    min-height: 52px;
+}
+
+.output-pop {
+    animation: pop 260ms ease-out;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.99);
+        border-color: #9dff5a;
+    }
+    to {
+        transform: scale(1);
+        border-color: #22e0ff;
+    }
+}
+
+/* ---------- 9. Steps ---------- */
+
+.step-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #071019;
+    border: 1px solid #1d3a55;
+    border-radius: 12px;
+    margin-top: 6px;
+}
+
+.step-table th {
+    background-color: #122033;
+    color: #22e0ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #1d3a55;
+}
+
+.step-row {
+    animation: fade-in 240ms ease-out both;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-row td {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 15px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #14263a;
+    vertical-align: top;
+}
+
+.step-number {
+    color: #6f8296;
+    width: 46px;
+}
+
+.step-in {
+    color: #ffffff;
+    width: 20%;
+    word-break: break-word;
+}
+
+.step-rule {
+    color: #a9bccd;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 14px;
+}
+
+.step-out {
+    color: #9dff5a;
+    width: 20%;
+    word-break: break-word;
+}
+
+.step-empty {
+    color: #7f93a8;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 14px;
+    padding: 14px 12px;
+}
+
+/* ---------- 10. Compare ---------- */
+
+.compare-box {
+    display: inline-block;
+    width: 31.5%;
+    vertical-align: top;
+    background-color: #071019;
+    border: 1px solid #1d3a55;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 0 1.5% 14px 0;
+}
+
+.compare-name {
+    color: #22e0ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.compare-value {
+    color: #9dff5a;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 15px;
+    word-break: break-word;
+    min-height: 44px;
+}
+
+.verdict {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+.verdict-weak {
+    background-color: #2a0d1c;
+    color: #ff2d95;
+    border: 1px solid #ff2d95;
+}
+
+.verdict-encoding {
+    background-color: #10222a;
+    color: #22e0ff;
+    border: 1px solid #22e0ff;
+}
+
+/* ---------- 11. Footer ---------- */
+
+.line {
+    border: 0;
+    border-top: 1px solid #1d3a55;
+    margin: 30px 0 16px 0;
+}
+
+.site-footer {
+    text-align: center;
+}
+
+.footer-text {
+    color: #6f8296;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+/* ---------- 12. Small screens ---------- */
+
+/* One extra rule for phones: stack the cards, the methods and the compare
+   boxes so nothing gets squeezed. */
+
+@media (max-width: 720px) {
+    .brand, .menu {
+        width: 100%;
+        text-align: left;
+    }
+    .menu {
+        margin-top: 10px;
+    }
+    .menu-link {
+        margin: 0 14px 0 0;
+    }
+    .card, .radio-row, .compare-box {
+        width: 100%;
+        margin-right: 0;
+    }
+    .hero-title {
+        font-size: 30px;
+    }
+    .info-table {
+        table-layout: fixed;
+    }
+    .info-table th, .info-table td {
+        padding: 10px 8px;
+        font-size: 13px;
+        word-break: break-word;
+    }
+    .step-row td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+
+/* People who ask their system for less motion get the same page without the
+   fade-in. */
+@media (prefers-reduced-motion: reduce) {
+    .step-row, .output-pop {
+        animation: none;
+    }
+}

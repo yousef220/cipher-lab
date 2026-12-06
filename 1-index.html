@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Lab | The lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrap">
+
+        <header class="site-header">
+            <a class="brand" href="index.html">
+                <img src="logo.svg" alt="Cipher Lab logo" width="46" height="46">
+                <span class="brand-name">Cipher Lab</span>
+            </a>
+
+            <nav class="menu">
+                <a class="menu-link menu-link-active" href="index.html">Lab</a>
+                <a class="menu-link" href="compare.html">Compare</a>
+                <a class="menu-link" href="#how">How it works</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <p class="tag">Interactive cipher lab</p>
+            <h1 class="hero-title">Type a message. Watch it <mark>change</mark>.</h1>
+            <p class="hero-text">
+                Cipher Lab takes the words you type and turns them into something else,
+                one letter at a time, and shows you every move it makes. Three methods
+                are inside: Caesar, Atbash and Base64. Pick one, press Encode, and read
+                the table underneath to see exactly what happened.
+            </p>
+            <a class="btn" href="#lab">Open the lab</a>
+            <a class="btn btn-ghost" href="compare.html">Compare the methods</a>
+        </section>
+
+        <!-- The lab: message, method, shift, buttons, result -->
+        <section class="panel" id="lab">
+            <h2 class="panel-title">1. Your message</h2>
+            <p class="panel-text">
+                Write anything you like. Letters change, and everything else (spaces,
+                numbers, punctuation) is copied across untouched by the two classic
+                methods.
+            </p>
+
+            <form id="labForm">
+                <fieldset class="field-group">
+                    <legend class="legend">Message</legend>
+                    <label for="message" class="label">What you want to hide</label><br>
+                    <textarea id="message" name="message" rows="4" cols="50" placeholder="Type a message here" class="input"></textarea>
+                </fieldset>
+
+                <fieldset class="field-group">
+                    <legend class="legend">Method</legend>
+                    <span class="radio-row">
+                        <input type="radio" id="methodCaesar" name="method" value="caesar" checked>
+                        <label for="methodCaesar">Caesar</label>
+                    </span>
+                    <span class="radio-row">
+                        <input type="radio" id="methodAtbash" name="method" value="atbash">
+                        <label for="methodAtbash">Atbash</label>
+                    </span>
+                    <span class="radio-row">
+                        <input type="radio" id="methodBase64" name="method" value="base64">
+                        <label for="methodBase64">Base64</label>
+                    </span>
+                </fieldset>
+
+                <fieldset class="field-group" id="shiftField">
+                    <legend class="legend">Caesar shift: <span id="shiftValue">3</span> steps</legend>
+                    <input type="range" id="shiftRange" name="shiftRange" min="1" max="25" step="1" value="3" class="slider">
+                    <label for="shift" class="label">Or type the number (1 - 25)</label><br>
+                    <input type="number" id="shift" name="shift" min="1" max="25" value="3" class="input input-small">
+                </fieldset>
+
+                <fieldset class="field-group">
+                    <legend class="legend">Step table</legend>
+                    <input type="checkbox" id="animateSteps" name="animateSteps" value="animate" checked>
+                    <label for="animateSteps">Reveal the steps one after another</label>
+                </fieldset>
+
+                <button type="submit" class="btn">Encode</button>
+                <button type="button" class="btn btn-ghost" id="decodeBtn">Decode</button>
+                <button type="button" class="btn btn-ghost" id="swapBtn">Use result as input</button>
+                <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+                <p class="note">
+                    Encode writes the answer in the box below. To send it back, press
+                    Use result as input and then Decode: the text travels the same road
+                    in reverse.
+                </p>
+            </form>
+
+            <p class="output" id="result">The result will appear here.</p>
+            <p class="note" id="resultNote"></p>
+        </section>
+
+        <!-- Every step, written out -->
+        <section class="panel">
+            <h2 class="panel-title">2. Every step, written out</h2>
+            <p class="panel-text">
+                One row for each piece of the message: what went in, the rule that was
+                applied, and what came out. Base64 works on groups of three bytes, so
+                there one row is a whole group instead of a single letter.
+            </p>
+
+            <table class="step-table">
+                <tr>
+                    <th>#</th>
+                    <th>In</th>
+                    <th>Rule</th>
+                    <th>Out</th>
+                </tr>
+                <tbody id="stepRows">
+                    <tr><td colspan="4" class="step-empty">Type a message and press Encode to see every step here.</td></tr>
+                </tbody>
+            </table>
+
+            <p class="note" id="stepNote"></p>
+        </section>
+
+        <!-- The three methods, explained -->
+        <section class="section" id="how">
+            <h2 class="section-title">3. The three methods</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3 class="card-title">Caesar</h3>
+                    <p class="card-text">
+                        Every letter walks forward a fixed number of steps in the
+                        alphabet and wraps around at Z. You choose the number.
+                    </p>
+                    <p class="card-tag">Needs a key: the shift</p>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Atbash</h3>
+                    <p class="card-text">
+                        The alphabet is folded in half: A becomes Z, B becomes Y, and
+                        the middle meets itself. There is no number to choose.
+                    </p>
+                    <p class="card-tag">No key at all</p>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Base64</h3>
+                    <p class="card-text">
+                        The text is turned into bytes, then written with 64 safe
+                        characters so it can travel through systems that hate anything
+                        else.
+                    </p>
+                    <p class="card-tag">Not a cipher: an encoding</p>
+                </div>
+            </div>
+
+            <h3 class="sub-title">Caesar, step by step</h3>
+            <p class="panel-text">
+                Take the word MEET and shift it 3 steps forward. M becomes P, E becomes H,
+                the second E becomes H again, and T becomes W. The word is now PHHW. A
+                shift of 3 is the key, and anyone who knows the key shifts it back.
+            </p>
+            <ul class="feature-list">
+                <li>The alphabet is a circle, so Z with a shift of 1 becomes A.</li>
+                <li>Uppercase and lowercase keep their case, so the shape of the text survives.</li>
+                <li>Because the shift is only 25 possibilities, a person can try them all in a minute.</li>
+            </ul>
+
+            <h3 class="sub-title">Atbash, step by step</h3>
+            <p class="panel-text">
+                Atbash counts from the other end of the alphabet. A is the first letter,
+                so it becomes the last one, Z. B becomes Y, C becomes X. MEET becomes
+                NVVG. The same rule turns it back, which is why this method has no key
+                to remember and no key to lose.
+            </p>
+            <ul class="feature-list">
+                <li>Encoding and decoding are the same operation.</li>
+                <li>It was used long before Caesar, and it is still a common puzzle in books.</li>
+                <li>Because it never changes, anyone who knows the alphabet can read it.</li>
+            </ul>
+
+            <h3 class="sub-title">Base64, step by step</h3>
+            <p class="panel-text">
+                Base64 is a different kind of animal: it does not hide anything. Each
+                character is stored as a byte, three bytes are 24 bits, and 24 bits are
+                cut into four pieces of 6 bits. Each 6-bit piece points at one of 64
+                characters (A-Z, a-z, 0-9, + and /). The word Man becomes TWFu.
+            </p>
+            <ul class="feature-list">
+                <li>The result is longer than the original: three bytes become four characters.</li>
+                <li>It is used to send images and files inside text, not to keep secrets.</li>
+                <li>Anyone can decode it instantly, so treat it as wrapping paper, not a lock.</li>
+            </ul>
+
+            <h3 class="sub-title">What none of them do</h3>
+            <p class="panel-text">
+                These three are teaching tools and puzzles. Real messages need a key that
+                is long, random and secret, and a modern algorithm built for it. Cipher
+                Lab is honest about that: it shows the machinery, not a way to protect a
+                password.
+            </p>
+        </section>
+
+        <!-- How the site is built -->
+        <section class="section">
+            <h2 class="section-title">4. Inside the code</h2>
+            <p class="panel-text">
+                There is no server and no build step. Four files do everything, and the
+                page runs the moment you open it, even without internet.
+            </p>
+
+            <table class="info-table">
+                <tr>
+                    <th>File</th>
+                    <th>What it holds</th>
+                </tr>
+                <tr>
+                    <td>index.html</td>
+                    <td>This page: header, hero, the form, the step table and the explanations.</td>
+                </tr>
+                <tr>
+                    <td>compare.html</td>
+                    <td>The second page, where the three methods are put side by side.</td>
+                </tr>
+                <tr>
+                    <td>style.css</td>
+                    <td>Every colour, background, border, space, size and animation you see.</td>
+                </tr>
+                <tr>
+                    <td>script.js</td>
+                    <td>The three methods and the code that makes the buttons answer.</td>
+                </tr>
+                <tr>
+                    <td>logo.svg</td>
+                    <td>The small mark in the header, drawn with a few lines instead of a photo.</td>
+                </tr>
+            </table>
+
+            <h3 class="sub-title">What the JavaScript does</h3>
+            <ol class="feature-list">
+                <li><strong>shiftLetter</strong> moves one letter by a number and wraps it around the alphabet. <strong>caesar</strong> repeats that for the whole message.</li>
+                <li><strong>atbashLetter</strong> mirrors one letter; <strong>atbash</strong> repeats it for the whole message.</li>
+                <li><strong>base64Encode</strong> turns the text into bytes and cuts them into 6-bit pieces. <strong>base64Decode</strong> walks the same road backwards.</li>
+                <li><strong>caesarSteps</strong>, <strong>atbashSteps</strong> and <strong>base64Steps</strong> build the rows of the step table: the piece, the rule, the result.</li>
+                <li><strong>runLab</strong> reads the form, picks the method you chose, and writes the answer and the steps onto the page.</li>
+                <li><strong>escapeHtml</strong> makes the message safe before it is printed back, so typing a tag like &lt;b&gt; can never break the page.</li>
+            </ol>
+
+            <h3 class="sub-title">Further reading</h3>
+            <ul class="feature-list">
+                <li><a href="https://en.wikipedia.org/wiki/Caesar_cipher" target="_blank" rel="noopener">Caesar cipher</a>, the history and the maths behind the shift.</li>
+                <li><a href="https://en.wikipedia.org/wiki/Atbash" target="_blank" rel="noopener">Atbash</a>, the mirror alphabet and where it comes from.</li>
+                <li><a href="https://en.wikipedia.org/wiki/Base64" target="_blank" rel="noopener">Base64</a>, the full table and the padding rules.</li>
+            </ul>
+        </section>
+
+        <hr class="line">
+
+        <footer class="site-footer">
+            <p class="footer-text">
+                Cipher Lab &middot; plain HTML, CSS and JavaScript, no server
+            </p>
+            <p class="footer-text">
+                Yousef Mohamed Elsayed &middot; Shahd Elshahat Gamal
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
